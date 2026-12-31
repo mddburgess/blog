@@ -11,10 +11,11 @@ tags:
 
 One hundred and nineteen years ago, a bridge collapsed.
 
-The [Quebec Bridge], spanning the St. Lawrence River between Lévis and Quebec City, collapsed under
-its own weight on 29 August 1907 after four years of construction, killing 75 bridge workers and 
-injuring 11 more. The ensuing Royal Commission concluded that the fault laid with the designing and
-approving engineers for having not properly checked the calculations when the design was completed.
+The [Quebec Bridge][1], spanning the St. Lawrence River between Lévis and Quebec City, collapsed
+under its own weight on 29 August 1907 after four years of construction, killing 75 bridge workers
+and injuring 11 more. The ensuing Royal Commission concluded that the fault laid with the designing
+and approving engineers for having not properly checked the calculations when the design was
+completed.
 
 After the Royal Commission wrapped up, construction on the bridge started again, this time with a
 stronger design. And nine years later, the bridge collapsed again.
@@ -31,11 +32,11 @@ standard of engineering ethics needed to be developed.
 Convincing other members of the Engineering Institute of Canada of this, Haultain enlisted novelist
 and poet Rudyard Kipling to create a ceremony for graduating engineering students, with the aim of
 "directing the young engineer towards a consciousness of his profession and its significance," and
-in 1922, the _[Ritual of the Calling of an Engineer]_ was born.
+in 1922, the _[Ritual of the Calling of an Engineer][2]_ was born.
 
 Every year since 1925, graduating engineering students undergo the Calling. In this ceremony, before
-receiving the fabled [Iron Ring], participants recite the _Obligation of an Engineer_, which begins
-with (emphasis added):
+receiving the fabled [Iron Ring][3], participants recite the _Obligation of an Engineer_, which
+begins with (emphasis added):
 
 > I, [name], in the presence of these my betters and equals in my Calling, bind myself upon my
 > Honour and Cold Iron that, to the best of my knowledge and power, _I will not henceforward suffer
@@ -54,10 +55,51 @@ of _faulty material_ (the failed casting in the erection equipment).
 And yet, so-called software engineers are violating this principle every day by using generative
 artificial intelligence in their work.
 
-...
+Software engineers are increasingly relying on large language models like Claude to generate larger
+and larger portions of their code, whether by their own free choice or because of pressure (read:
+threats) by their employers to cede control over writing code to the chatbots. Many of these
+engineers, and particularly their employers, see LLMs as a [magic][4] black box that can produce
+vast sums of code in a fraction of the time, increasing their productivity (or for employers,
+reducing their labour costs).
 
-The statistically probable code outputted from large language models is _faulty material._
+But LLMs are not magic black boxes; they are bundles of code, just like anything else that runs on a
+computer. At their core, they are effectively giant lookup tables: given a string of words as input,
+_what is the most likely word to come after that?_ And then what’s most likely to come after _that_
+word? This is repeated over and over again, until the LLM calculates that the most likely next word
+is no word at all and stops. If you’ve ever played the social media game on your phone where you
+type in a prompt and then repeatedly select the middle predicted word, then you have experienced
+exactly what LLMs are doing; they just do it at much greater speed.
 
+If you’ve ever played that game, however, you also know just how quickly that output devolved into
+complete nonsense. This is because LLMs do not know the meaning of words or have any conceptual
+understanding of how the world is structured; all they have is a set of statistical probabilities
+connecting strings of text. Prompt a chatbot with “what colour is the sky,” and it will _probably_
+output “the sky is blue.” But it won’t output this because it understands what the _sky_ is, or what
+_blue_ is, or even what a _colour_ is. It will output “the sky is blue” because that is the phrase
+that appeared most frequently after “what colour is the sky” in the training data used to build the
+LLM.
+
+Similarly for code. If you prompt Claude to generate a method to reverse a string in your favourite
+(popular) programming language of choice, it will produce an output that is likely to be correct.
+Not because it _understands_ what a string is, what reversing it means, not even how a method is
+structured, but because the models were trained on vast quantities of publicly available data where
+the most likely thing to come after the words “method to reverse a string in Java” is a sequence of
+characters corresponding to a Java method that reverses a string.
+
+* cognitive offloading and skill degradation
+* deference to the machine
+
+.,.,.,.,.1.,.,.,.,.2.,.,.,.,.3.,.,.,.,.4.,.,.,.,.5.,.,.,.,.6.,.,.,.,.7.,.,.,.,.8.,.,.,.,.9.,.,.,.,.0
+
+[Thinking is supposed to be hard.][5] _Thinking_ is how we learn new skills. It’s how we build the
+mental models of the code that we’re creating and pushing into production. Without that critical
+process, we are unable to know _when_ the LLM has produced code that superficially looks correct but
+contains subtle flaws, because we no longer understand the systems we’re building. We render
+ourselves incapable of reviewing the calculations in the design, dooming ourselves to _bad
+workmanship._
+…
+
+The statistically probable code extruded from large language models is _faulty material._
 Incorporating that code into your production codebase, or relying on it in any way without properly
 understanding it, is _bad workmanship._
 
@@ -67,6 +109,8 @@ Upon honour and Cold Iron.
 
 [![This post was written by a human, not by AI.](/assets/img/not-by-ai.svg)](https://notbyai.fyi)
 
-[Quebec Bridge]: https://en.wikipedia.org/wiki/Quebec_Bridge
-[Ritual of the Calling of an Engineer]: https://en.wikipedia.org/wiki/Calling_of_an_Engineer
-[Iron Ring]: https://en.wikipedia.org/wiki/Iron_Ring
+[1]: https://en.wikipedia.org/wiki/Quebec_Bridge
+[2]: https://en.wikipedia.org/wiki/Calling_of_an_Engineer
+[3]: https://en.wikipedia.org/wiki/Iron_Ring
+[4]: https://en.wikipedia.org/wiki/Clarke's_three_laws
+[5]: https://www.theguardian.com/commentisfree/2026/may/24/ai-tools-thinking-human-hard-coding-writing-technology
