@@ -2,8 +2,8 @@
 layout: post
 title: On bad workmanship and faulty material
 description: In which I think lesser of software engineers who use generative AI.
-date: 2026-12-31 13:00
-published: false
+date: 2026-12-31 14:50:00 -0700
+last_modified_at: 2026-12-31 14:50:00 -0700
 category: Software Engineering
 tags:
   - artificial intelligence
@@ -72,41 +72,52 @@ type in a prompt and then repeatedly select the middle predicted word, then you 
 exactly what LLMs are doing; they just do it at much greater speed.
 
 If you’ve ever played that game, however, you also know just how quickly that output devolves into
-complete nonsense. This is because LLMs do not know the meaning of words or have any conceptual
+complete nonsense. This is because LLMs don't know the meaning of words or have any conceptual
 understanding of how the world is structured; all they have is a set of statistical probabilities
 connecting strings of text. Prompt a chatbot with “what colour is the sky,” and it will _probably_
 output “the sky is blue.” But it won’t output this because it understands what the _sky_ is, or what
-_blue_ is, or even what a _colour_ is. It will output “the sky is blue” because that is the phrase
+_blue_ is, or even what a _colour_ is. It will output “the sky is blue” because that's the phrase
 that appeared most frequently after “what colour is the sky” in the training data used to build the
 LLM.
 
-Similarly for code. If you prompt Claude to generate a method to reverse a string in your favourite
-(popular) programming language of choice, it will produce an output that is likely to be correct.
-Not because it _understands_ what a string is, what reversing it means, not even how a method is
-structured, but because the models were trained on vast quantities of publicly available data where
-the most likely thing to come after the words “method to reverse a string in Java” is a sequence of
-characters corresponding to a Java method that reverses a string.
+The same goes for code. If you prompt Claude to generate a method to reverse a string in your
+favourite (popular) programming language of choice, it will produce an output that is likely to be
+correct. Not because it _understands_ what a string is, or what reversing it means, or even how a
+method is structured, but because the models were trained on vast quantities of publicly available
+data where the most likely thing to come after the words “method to reverse a string in Java” is a
+sequence of characters corresponding to a Java method that reverses a string.
 
-But most new features are built because they _don’t_ already exist in publicly available code. No
-engineer needs to write a method to reverse a string in Java because there already exist a dozen or
-more different implementations that have been thoroughly tested and can be invoked directly without
-having to implement a new, potentially faulty version. Because of this, when prompted to create a
-new feature, an LLM is highly unlikely to find it in its training data, and will instead generate
-something that looks like a feature, pressing the middle word in the predictive text bar until it
-calculates that it has produced enough output. This is inherently _faulty material._
+However, most new features are built because they _don’t_ already exist in publicly available code.
+No engineer needs to write a method to reverse a string in Java because there already exist a dozen
+or more different implementations of string-reversing methods that have been thoroughly tested and
+can be invoked directly, without having to implement a new, potentially faulty version. Because of
+this, when prompted to create a new feature, an LLM is highly unlikely to find that feature in its
+training data, and will instead generate something that looks like _a_ feature, pressing the middle
+word in the predictive text bar until it calculates that it has produced enough output.
+
+If you're lucky, this output will be exactly what you need. If you're unlucky, this output will be
+obviously not what you need. But if you're _very_ unlucky, this output will look very similar to
+what you need, without actually being what you need. This is inherently _faulty material._
 
 What LLMs are very good at, however, is producing this faulty material _at scale._ Claude can
 generate code at a speed far faster than any human, even ones with fast typing speeds, can ever
 possibly hope to achieve. This code then needs to be passed over to a human to review, but anyone
 who has reviewed large pull requests with complex code changes knows that it can be mentally taxing.
-Combined with the pressure to deliver, it can be tempting to just accept what the LLM has generated.
-After all, thinking is _hard,_ and the code is already there in the PR, why not just defer to the
-AI?
 
-But [thinking is supposed to be hard.][5] _Thinking_ is how we learn new skills. It’s how we build
+[Reviewing code is harder than writing it][5], particularly if you're reviewing code in a part of
+your codebase you haven't worked on recently, since you have to reconstruct the mental model of the
+engineer who wrote the code. And if the author of that code instead handed off the code generation
+to an LLM, you have to create the mental model from scratch (since LLMs do not create mental
+models), and hope that it matches what the author intended.
+
+Combine all this with the pressure to deliver, and it can be tempting to just accept what the LLM
+has generated. After all, thinking is _hard,_ and the code changes are already there in the pull
+request, so why not just defer to the LLM and accept the changes?
+
+But [thinking is supposed to be hard.][6] _Thinking_ is how we learn new skills. It’s how we build
 the mental models of the code that we’re creating and pushing into production. Without that critical
 process, we are unable to know _when_ the LLM has produced code that superficially looks correct but
-contains subtle flaws, because we no longer understand the systems we’re building. We render
+contains critical flaws, because we no longer understand the systems we’re building. We render
 ourselves incapable of reviewing the calculations in the design, dooming ourselves to _bad
 workmanship._
 
@@ -114,7 +125,7 @@ And all of that is _before_ we consider the myriad environmental, legal, and soc
 caused by generative AI chatbots and the tech company oligarchs that control them.
 
 In short, the statistically probable code extruded from large language models is faulty material.
-Relying on that code in any way without properly understanding or reviewing it, is bad workmanship.
+Relying on that code in any way without properly understanding or reviewing it is bad workmanship.
 
 Do not suffer or pass generative AI outputs in aught that concerns your works as an engineer.
 
@@ -126,4 +137,5 @@ Upon honour and Cold Iron.
 [2]: https://en.wikipedia.org/wiki/Calling_of_an_Engineer
 [3]: https://en.wikipedia.org/wiki/Iron_Ring
 [4]: https://en.wikipedia.org/wiki/Clarke's_three_laws
-[5]: https://www.theguardian.com/commentisfree/2026/may/24/ai-tools-thinking-human-hard-coding-writing-technology
+[5]: https://www.jakeworth.com/posts/its-harder-to-read-code-than-write-it/
+[6]: https://www.theguardian.com/commentisfree/2026/may/24/ai-tools-thinking-human-hard-coding-writing-technology
