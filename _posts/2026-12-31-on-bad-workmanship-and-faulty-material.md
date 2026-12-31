@@ -2,6 +2,7 @@
 layout: post
 title: On bad workmanship and faulty material
 description: In which I think lesser of software engineers who use generative AI.
+date: 2026-12-31 13:00
 published: false
 category: Software Engineering
 tags:
@@ -26,7 +27,7 @@ bridge workers in its wake.
 
 The Quebec Bridge was eventually completed a year later, and to this day remains the longest
 cantilevered bridge span in the world at 549 metres. But in the aftermath of two bridge collapses
-and 88 lives lost, engineer H. E. T. Haultain of the University of Toronto cam to believe that a
+and 88 lives lost, engineer H. E. T. Haultain of the University of Toronto came to believe that a
 standard of engineering ethics needed to be developed.
 
 Convincing other members of the Engineering Institute of Canada of this, Haultain enlisted novelist
@@ -70,7 +71,7 @@ is no word at all and stops. If you’ve ever played the social media game on yo
 type in a prompt and then repeatedly select the middle predicted word, then you have experienced
 exactly what LLMs are doing; they just do it at much greater speed.
 
-If you’ve ever played that game, however, you also know just how quickly that output devolved into
+If you’ve ever played that game, however, you also know just how quickly that output devolves into
 complete nonsense. This is because LLMs do not know the meaning of words or have any conceptual
 understanding of how the world is structured; all they have is a set of statistical probabilities
 connecting strings of text. Prompt a chatbot with “what colour is the sky,” and it will _probably_
@@ -86,22 +87,34 @@ structured, but because the models were trained on vast quantities of publicly a
 the most likely thing to come after the words “method to reverse a string in Java” is a sequence of
 characters corresponding to a Java method that reverses a string.
 
-* cognitive offloading and skill degradation
-* deference to the machine
+But most new features are built because they _don’t_ already exist in publicly available code. No
+engineer needs to write a method to reverse a string in Java because there already exist a dozen or
+more different implementations that have been thoroughly tested and can be invoked directly without
+having to implement a new, potentially faulty version. Because of this, when prompted to create a
+new feature, an LLM is highly unlikely to find it in its training data, and will instead generate
+something that looks like a feature, pressing the middle word in the predictive text bar until it
+calculates that it has produced enough output. This is inherently _faulty material._
 
-.,.,.,.,.1.,.,.,.,.2.,.,.,.,.3.,.,.,.,.4.,.,.,.,.5.,.,.,.,.6.,.,.,.,.7.,.,.,.,.8.,.,.,.,.9.,.,.,.,.0
+What LLMs are very good at, however, is producing this faulty material _at scale._ Claude can
+generate code at a speed far faster than any human, even ones with fast typing speeds, can ever
+possibly hope to achieve. This code then needs to be passed over to a human to review, but anyone
+who has reviewed large pull requests with complex code changes knows that it can be mentally taxing.
+Combined with the pressure to deliver, it can be tempting to just accept what the LLM has generated.
+After all, thinking is _hard,_ and the code is already there in the PR, why not just defer to the
+AI?
 
-[Thinking is supposed to be hard.][5] _Thinking_ is how we learn new skills. It’s how we build the
-mental models of the code that we’re creating and pushing into production. Without that critical
+But [thinking is supposed to be hard.][5] _Thinking_ is how we learn new skills. It’s how we build
+the mental models of the code that we’re creating and pushing into production. Without that critical
 process, we are unable to know _when_ the LLM has produced code that superficially looks correct but
 contains subtle flaws, because we no longer understand the systems we’re building. We render
 ourselves incapable of reviewing the calculations in the design, dooming ourselves to _bad
 workmanship._
-…
 
-The statistically probable code extruded from large language models is _faulty material._
-Incorporating that code into your production codebase, or relying on it in any way without properly
-understanding it, is _bad workmanship._
+And all of that is _before_ we consider the myriad environmental, legal, and societal problems being
+caused by generative AI chatbots and the tech company oligarchs that control them.
+
+In short, the statistically probable code extruded from large language models is faulty material.
+Relying on that code in any way without properly understanding or reviewing it, is bad workmanship.
 
 Do not suffer or pass generative AI outputs in aught that concerns your works as an engineer.
 
